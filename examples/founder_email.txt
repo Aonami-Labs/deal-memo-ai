@@ -1,0 +1,15 @@
+From: Dana Okafor <dana@northwind.io>
+Subject: Northwind Series A — quick context before our call
+
+Hi — thanks for the interest. Quick context ahead of Thursday:
+
+We're raising $6M Series A. We closed our seed (led by Initialized Capital)
+in 2022 and have been default-alive-ish since. We're at $1.2M ARR, growing
+~18% month over month, with 240 paying customers and 132% net retention.
+Team of 14, headquartered in Austin.
+
+The honest risk: we're concentrated in HVAC today and need to prove the
+plumbing/electrical expansion. Happy to walk through the data room.
+
+Best,
+Dana

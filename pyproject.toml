@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dealmemo"
+version = "0.1.0"
+description = "Drop in a pitch deck or data dump. Get a structured investment deal memo out."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Aonami Labs" }]
+keywords = ["due-diligence", "investing", "deal-memo", "pitch-deck", "vc"]
+
+dependencies = [
+    "pypdf>=4.2",
+    "python-pptx>=0.6.23",
+    "openpyxl>=3.1",
+    "pandas>=2.1",
+    "httpx>=0.27",
+    "typer>=0.12",
+    "rich>=13.7",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+pdf = ["weasyprint>=62"]
+dev = ["pytest>=8", "reportlab>=4.1"]
+
+[project.scripts]
+dealmemo = "dealmemo.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/aonami-labs/deal-memo-ai"
+
+[tool.setuptools]
+packages = ["dealmemo", "dealmemo.web"]
+
+[tool.setuptools.package-data]
+"dealmemo.web" = ["static/*"]

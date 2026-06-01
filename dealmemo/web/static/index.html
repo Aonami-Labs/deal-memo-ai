@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deal Memo AI · by Aonami Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9.2" />
+      <path d="M4 13c2-3 4-3 6 0s4 3 6 0" />
+    </svg>
+    <span class="brand-name">Deal Memo AI</span>
+    <span class="brand-sub">by Aonami Labs</span>
+    <span class="topbar-spacer"></span>
+    <span class="chip chip-grey">PYTHON</span>
+    <span class="chip chip-blue">MULTI-LLM</span>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">Due diligence, drafted</div>
+    <p class="byok-note" style="margin:4px 0 18px">
+      Drop in a pitch deck or data dump. Get a structured deal memo out.
+      Figures are extracted deterministically; the model only narrates.
+      <b>BYOK</b> — your key (Anthropic, OpenAI, Google or Groq) stays in your browser and is sent per-request, never stored.
+    </p>
+
+    <div class="controls">
+      <div class="field">
+        <label for="model">Model</label>
+        <select id="model"></select>
+      </div>
+      <div class="field">
+        <label for="apiKey"><span id="keyLabel">API key</span> <span class="chip chip-success" id="serverKeyChip" style="display:none">SERVER KEY</span></label>
+        <input id="apiKey" class="pill-input key" type="password" placeholder="sk-…" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="dropzone" id="dropzone">
+      <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 16V4m0 0l-4 4m4-4l4 4" /><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" />
+      </svg>
+      <h3>Drop deal files here</h3>
+      <p>PDF decks · PPTX · XLSX / CSV financials · TXT / MD emails &amp; notes</p>
+      <div class="filelist" id="filelist"></div>
+      <input id="fileInput" type="file" multiple class="hidden"
+             accept=".pdf,.pptx,.xlsx,.csv,.txt,.md" />
+    </div>
+
+    <div class="controls" style="margin-top:16px; justify-content:space-between">
+      <div class="row-actions">
+        <button class="btn btn-blue" id="buildBtn" disabled>Build memo →</button>
+        <button class="btn btn-outline btn-sm" id="factsOnlyBtn" disabled>Facts only (no key)</button>
+      </div>
+      <div class="row-actions" id="exportActions" style="display:none">
+        <button class="btn btn-outline btn-sm" id="copyMd">Copy MD</button>
+        <button class="btn btn-outline btn-sm" id="downloadMd">Download MD</button>
+      </div>
+    </div>
+
+    <div id="banner"></div>
+
+    <div class="kpis" id="kpis" style="display:none"></div>
+
+    <div class="split">
+      <section class="panel">
+        <div class="panel-head">
+          <span class="title">Facts</span>
+          <span class="eyebrow eyebrow-muted" id="coverage"></span>
+        </div>
+        <div class="panel-body" id="factsBody">
+          <div class="empty">
+            <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px">
+              <path d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+            <p>Extracted figures with source locators will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <span class="title">Memo</span>
+          <span class="eyebrow eyebrow-muted">8-section template</span>
+        </div>
+        <div class="panel-body" id="memoBody">
+          <div class="empty">
+            <p>The drafted memo renders here. Section 3 numbers come straight from Facts.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="foot">Drafted from provided materials by Deal Memo AI — verify all figures against source.</p>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
